@@ -68,6 +68,7 @@ namespace Ankh.UI.Annotate
             Width = 175;
             ClipToBounds = true;
 
+            UpdateZoom();
             RefreshThemeBrushes();
             BuildRegions(document);
             ApplyTheme();
@@ -79,6 +80,7 @@ namespace Ankh.UI.Annotate
             ContextMenuOpening += OnContextMenuOpening;
 
             _textView.LayoutChanged += OnLayoutChanged;
+            _textView.ZoomLevelChanged += OnZoomLevelChanged;
             _textView.Closed += OnTextViewClosed;
             Loaded += OnLoaded;
             SizeChanged += OnMarginSizeChanged;
@@ -404,6 +406,24 @@ namespace Ankh.UI.Annotate
             RefreshLayout();
         }
 
+        void OnZoomLevelChanged(object sender, ZoomLevelChangedEventArgs e)
+        {
+            if (_disposed)
+                return;
+
+            UpdateZoom();
+            RefreshLayout();
+        }
+
+        // The editor only zooms its own content, not the margins around it. All text view
+        // coordinates are unzoomed, so this margin has to apply the same scale itself to
+        // stay aligned with the code lines.
+        void UpdateZoom()
+        {
+            double scale = _textView.ZoomLevel / 100.0;
+            LayoutTransform = new ScaleTransform(scale, scale);
+        }
+
         void RefreshLayout()
         {
             if (_disposed || !_textView.VisualElement.IsVisible)
@@ -525,7 +545,7 @@ namespace Ankh.UI.Annotate
             get
             {
                 ThrowIfDisposed();
-                return ActualWidth > 0 ? ActualWidth : Width;
+                return (ActualWidth > 0 ? ActualWidth : Width) * _textView.ZoomLevel / 100.0;
             }
         }
 
@@ -556,6 +576,7 @@ namespace Ankh.UI.Annotate
             PreviewMouseRightButtonUp -= OnPreviewMouseRightButtonUp;
             ContextMenuOpening -= OnContextMenuOpening;
             _textView.LayoutChanged -= OnLayoutChanged;
+            _textView.ZoomLevelChanged -= OnZoomLevelChanged;
             _textView.Closed -= OnTextViewClosed;
             Loaded -= OnLoaded;
             SizeChanged -= OnMarginSizeChanged;
