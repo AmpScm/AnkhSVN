@@ -17,6 +17,8 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Reflection;
 using System.Threading;
+using System.Windows;
+using System.Windows.Media;
 using Ankh.Scc;
 using Ankh.UI.Annotate;
 using Microsoft.VisualStudio.Text;
@@ -81,6 +83,9 @@ namespace Ankh.Tests.Annotate
             textView
                 .SetupGet(x => x.Options)
                 .Returns(options.Object);
+            textView
+                .SetupGet(x => x.ZoomLevel)
+                .Returns(100.0);
 
             Mock<IWpfTextViewHost> host = new Mock<IWpfTextViewHost>();
             host
@@ -134,6 +139,104 @@ namespace Ankh.Tests.Annotate
                 provider.CreateMargin(host.Object, null),
                 Is.Null,
                 RegressionContext + ": closing the editor must unregister the Annotate document.");
+        }
+
+        /// <summary>
+        /// Regression coverage for https://github.com/AmpScm/AnkhSVN/issues/105
+        ///
+        /// The editor does not zoom its margins, so the Annotate margin must follow the
+        /// zoom level itself to stay aligned with the code lines.
+        /// </summary>
+        [Test]
+        public void Issue105_WpfMarginFollowsEditorZoomLevel()
+        {
+            string fileName = System.IO.Path.Combine(
+                System.IO.Path.GetTempPath(),
+                "ankh-annotate-issue-105.cs");
+
+            Uri repositoryRoot = new Uri("https://example.invalid/svn/");
+            SvnOrigin origin = new SvnOrigin(
+                new Uri(repositoryRoot, "trunk/ankh-annotate-issue-105.cs"),
+                repositoryRoot);
+
+            AnnotationDocumentRegistry.Register(
+                fileName,
+                new AnkhServiceContainer(),
+                origin,
+                new Collection<SvnBlameEventArgs>());
+
+            Mock<ITextBuffer> buffer = new Mock<ITextBuffer>();
+
+            Mock<ITextDataModel> dataModel = new Mock<ITextDataModel>();
+            dataModel
+                .SetupGet(x => x.DocumentBuffer)
+                .Returns(buffer.Object);
+
+            double zoomLevel = 90.0;
+            Mock<IWpfTextView> textView = new Mock<IWpfTextView>();
+            textView
+                .SetupGet(x => x.TextDataModel)
+                .Returns(dataModel.Object);
+            textView
+                .SetupGet(x => x.Options)
+                .Returns(new Mock<IEditorOptions>().Object);
+            textView
+                .SetupGet(x => x.VisualElement)
+                .Returns(new FrameworkElement());
+            textView
+                .SetupGet(x => x.ZoomLevel)
+                .Returns(() => zoomLevel);
+
+            Mock<IWpfTextViewHost> host = new Mock<IWpfTextViewHost>();
+            host
+                .SetupGet(x => x.TextView)
+                .Returns(textView.Object);
+
+            Mock<ITextDocument> textDocument = new Mock<ITextDocument>();
+            textDocument
+                .SetupGet(x => x.FilePath)
+                .Returns(fileName);
+
+            Mock<ITextDocumentFactoryService> documentFactory =
+                new Mock<ITextDocumentFactoryService>();
+
+            ITextDocument resolvedDocument = textDocument.Object;
+            documentFactory
+                .Setup(x => x.TryGetTextDocument(buffer.Object, out resolvedDocument))
+                .Returns(true);
+
+            IWpfTextViewMargin margin =
+                CreateAnnotationMarginProvider(documentFactory.Object)
+                    .CreateMargin(host.Object, null);
+
+            Assert.That(margin, Is.Not.Null);
+
+            try
+            {
+                double unzoomedWidth = margin.VisualElement.Width;
+
+                AssertMarginScale(margin, 0.9, unzoomedWidth);
+
+                zoomLevel = 150.0;
+                textView.Raise(
+                    x => x.ZoomLevelChanged += null,
+                    new ZoomLevelChangedEventArgs(zoomLevel, new ScaleTransform(1.5, 1.5)));
+
+                AssertMarginScale(margin, 1.5, unzoomedWidth);
+            }
+            finally
+            {
+                textView.Raise(x => x.Closed += null, EventArgs.Empty);
+            }
+        }
+
+        static void AssertMarginScale(IWpfTextViewMargin margin, double scale, double unzoomedWidth)
+        {
+            Matrix transform = margin.VisualElement.LayoutTransform.Value;
+
+            Assert.That(transform.M11, Is.EqualTo(scale).Within(0.0001));
+            Assert.That(transform.M22, Is.EqualTo(scale).Within(0.0001));
+            Assert.That(margin.MarginSize, Is.EqualTo(unzoomedWidth * scale).Within(0.0001));
         }
 
         [Test]
