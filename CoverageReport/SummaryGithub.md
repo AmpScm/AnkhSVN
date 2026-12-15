@@ -3,20 +3,20 @@
 
 |||
 |:---|:---|
-| Generated on: | 11/10/2026 - 4:14:19 PM |
-| Coverage date: | 11/10/2026 - 4:13:49 PM - 11/10/2026 - 4:14:07 PM |
+| Generated on: | 12/15/2026 - 11:40:15 PM |
+| Coverage date: | 12/15/2026 - 11:39:45 PM - 12/15/2026 - 11:40:01 PM |
 | Parser: | MultiReport (4x Cobertura) |
 | Assemblies: | 11 |
 | Classes: | 633 |
 | Files: | 685 |
-| **Line coverage:** | 28.5% (14093 of 49345) |
-| Covered lines: | 14093 |
-| Uncovered lines: | 35252 |
-| Coverable lines: | 49345 |
-| Total lines: | 136606 |
-| **Branch coverage:** | 22.9% (5383 of 23505) |
-| Covered branches: | 5383 |
-| Total branches: | 23505 |
+| **Line coverage:** | 28.5% (14107 of 49358) |
+| Covered lines: | 14107 |
+| Uncovered lines: | 35251 |
+| Coverable lines: | 49358 |
+| Total lines: | 136627 |
+| **Branch coverage:** | 22.9% (5387 of 23507) |
+| Covered branches: | 5387 |
+| Total branches: | 23507 |
 | **Method coverage:** | [Feature is only available for sponsors](https://reportgenerator.io/pro) |
 
 </details>
@@ -393,11 +393,11 @@
 |Ankh.VSVersion|10.7%|9.5%|
 
 </details>
-<details><summary>Ankh.UI - 34.5%</summary>
+<details><summary>Ankh.UI - 34.6%</summary>
 
 |**Name**|**Line**|**Branch**|
 |:---|---:|---:|
-|**Ankh.UI**|**34.5%**|**20.4%**|
+|**Ankh.UI**|**34.6%**|**20.5%**|
 |Ankh.UI.AddRepositoryRootDialog|64.4%|18.7%|
 |Ankh.UI.AnkhUIModule|0%||
 |Ankh.UI.Annotate.AnnotateEditorControl|0%|0%|
@@ -408,7 +408,7 @@
 |Ankh.UI.Annotate.AnnotationDocument|90.9%||
 |Ankh.UI.Annotate.AnnotationDocumentRegistry|80.6%|50%|
 |Ankh.UI.Annotate.AnnotationLayoutCalculator|93.7%|96.1%|
-|Ankh.UI.Annotate.AnnotationMargin|22.8%|8%|
+|Ankh.UI.Annotate.AnnotationMargin|26.1%|10.3%|
 |Ankh.UI.Annotate.AnnotationMarginProvider|84.6%|62.5%|
 |Ankh.UI.Annotate.AnnotationRegionLayout|100%||
 |Ankh.UI.Commands.AnnotateDialog|64.3%|13.6%|
