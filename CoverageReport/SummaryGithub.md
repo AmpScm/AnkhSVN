@@ -3,19 +3,19 @@
 
 |||
 |:---|:---|
-| Generated on: | 12/15/2026 - 11:40:15 PM |
-| Coverage date: | 12/15/2026 - 11:39:45 PM - 12/15/2026 - 11:40:01 PM |
+| Generated on: | 12/18/2026 - 12:23:50 AM |
+| Coverage date: | 12/18/2026 - 12:23:23 AM - 12/18/2026 - 12:23:39 AM |
 | Parser: | MultiReport (4x Cobertura) |
 | Assemblies: | 11 |
 | Classes: | 633 |
 | Files: | 685 |
-| **Line coverage:** | 28.5% (14107 of 49358) |
-| Covered lines: | 14107 |
-| Uncovered lines: | 35251 |
+| **Line coverage:** | 28.5% (14116 of 49358) |
+| Covered lines: | 14116 |
+| Uncovered lines: | 35242 |
 | Coverable lines: | 49358 |
-| Total lines: | 136627 |
-| **Branch coverage:** | 22.9% (5387 of 23507) |
-| Covered branches: | 5387 |
+| Total lines: | 136628 |
+| **Branch coverage:** | 22.9% (5396 of 23507) |
+| Covered branches: | 5396 |
 | Total branches: | 23507 |
 | **Method coverage:** | [Feature is only available for sponsors](https://reportgenerator.io/pro) |
 
@@ -275,11 +275,11 @@
 |Ankh.Scc.ThePendingChangeCollection|100%||
 
 </details>
-<details><summary>Ankh.Services - 37.7%</summary>
+<details><summary>Ankh.Services - 37.9%</summary>
 
 |**Name**|**Line**|**Branch**|
 |:---|---:|---:|
-|**Ankh.Services**|**37.7%**|**34.8%**|
+|**Ankh.Services**|**37.9%**|**35%**|
 |Ankh.AnkhInstanceConditionalAttribute|46.6%|50%|
 |Ankh.AnkhRuntime|31.9%|24.3%|
 |Ankh.AnkhService|18.2%|9.6%|
@@ -319,7 +319,7 @@
 |Ankh.ReadOnlyKeyedNotifyCollection`2|77.7%||
 |Ankh.ReadOnlyNotifyCollection`1|80.5%|72.7%|
 |Ankh.Scc.AnkhPropertyGridItem|0%|0%|
-|Ankh.Scc.BatchStartedEventArgs|66.6%|35.7%|
+|Ankh.Scc.BatchStartedEventArgs|92.5%|100%|
 |Ankh.Scc.DocumentLock|0%|0%|
 |Ankh.Scc.Engine.SccDirectory`1|88.8%|75%|
 |Ankh.Scc.Engine.SccItem|30.1%|22%|
@@ -329,7 +329,7 @@
 |Ankh.Scc.PendingChangeCommitArgs|0%||
 |Ankh.Scc.PendingChangeCreatePatchArgs|0%||
 |Ankh.Scc.PendingChangeStatus|100%|100%|
-|Ankh.Scc.PendingChangeText|76.6%|100%|
+|Ankh.Scc.PendingChangeText|83.3%|100%|
 |Ankh.Scc.ProjectIconReference|83.3%|71.4%|
 |Ankh.Scc.ProjectMap.ProjectGlyphRefreshLogic|100%|100%|
 |Ankh.Scc.ProjectMap.SccDocumentData|79.5%|70.3%|
