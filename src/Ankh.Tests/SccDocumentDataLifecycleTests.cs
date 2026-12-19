@@ -312,6 +312,44 @@ namespace Ankh.Tests
             }
         }
 
+        [Test]
+        public void OpeningAndSwitchingCleanDocumentsDoesNotScheduleStatus()
+        {
+            Mock<IProjectFileMapper> mapper;
+            Mock<IVsFileChangeEx> fileChanges;
+            Mock<IFileStatusMonitor> monitor;
+
+            using (var services = CreateFileServices(out mapper, out fileChanges, out monitor))
+            {
+                var first = new SccDocumentData(services, @"C:\wc\first.txt");
+                var second = new SccDocumentData(services, @"C:\wc\second.txt");
+                first.OnCookieLoad(AlwaysClean);
+                second.OnCookieLoad(AlwaysClean);
+
+                for (int i = 0; i < 64; i++)
+                {
+                    first.CheckDirty(AlwaysClean);
+                    second.CheckDirty(AlwaysClean);
+                    first.OnAttributeChange(__VSRDTATTRIB.RDTA_DocDataIsNotDirty, AlwaysClean);
+                    second.OnAttributeChange(__VSRDTATTRIB.RDTA_DocDataIsNotDirty, AlwaysClean);
+                }
+
+                Assert.That(first.IsDirty, Is.False);
+                Assert.That(second.IsDirty, Is.False);
+                monitor.Verify(m => m.SetDocumentDirty(It.IsAny<string>(), It.IsAny<bool>()), Times.Never);
+                monitor.Verify(m => m.ScheduleSvnStatus(It.IsAny<string>()), Times.Never);
+
+                first.CheckDirty(AlwaysDirty);
+                monitor.Verify(m => m.SetDocumentDirty(first.FullPath, true), Times.Once);
+                first.OnSaved();
+                monitor.Verify(m => m.SetDocumentDirty(first.FullPath, false), Times.Once);
+                monitor.Verify(m => m.ScheduleSvnStatus(first.FullPath), Times.Once);
+
+                first.Dispose();
+                second.Dispose();
+            }
+        }
+
         static AnkhServiceContainer CreateFileServices(
             out Mock<IProjectFileMapper> mapper,
             out Mock<IVsFileChangeEx> fileChanges,
