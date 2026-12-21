@@ -14,6 +14,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using Ankh.Collections;
 using Ankh.UI;
 
@@ -26,12 +27,11 @@ namespace Ankh.Scc
         IAnkhThreadedWaitDialog _dlg;
         int _ctr;
         bool _initDone;
-        DateTime _snap;
+        readonly Stopwatch _elapsed = Stopwatch.StartNew();
 
         public BatchStartedEventArgs(IAnkhThreadedWaitService svc)
         {
             _svc = svc;
-            _snap = DateTime.Now;
         }
 
         public event AnkhAction Disposers
@@ -50,11 +50,12 @@ namespace Ankh.Scc
         public void Tick()
         {
             _ctr++;
-            if ((_ctr & 31) != 0)
-                return;
-
             if (!_initDone)
             {
+                // Do not start a wait dialog for batches that finish quickly.
+                if (_elapsed.ElapsedMilliseconds < 2000)
+                    return;
+
                 _initDone = true;
                 if (_svc != null)
                     _dlg = _svc.Start(PendingChangeText.WaitCaption, PendingChangeText.WaitMessage);
