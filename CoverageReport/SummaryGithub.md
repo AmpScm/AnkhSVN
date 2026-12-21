@@ -3,8 +3,8 @@
 
 |||
 |:---|:---|
-| Generated on: | 12/19/2026 - 12:15:33 AM |
-| Coverage date: | 12/19/2026 - 12:15:01 AM - 12/19/2026 - 12:15:20 AM |
+| Generated on: | 12/21/2026 - 4:20:50 AM |
+| Coverage date: | 12/21/2026 - 4:20:21 AM - 12/21/2026 - 4:20:38 AM |
 | Parser: | MultiReport (4x Cobertura) |
 | Assemblies: | 11 |
 | Classes: | 633 |
